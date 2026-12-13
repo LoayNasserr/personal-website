@@ -13,6 +13,25 @@ import {
 const Projects: React.FC = () => {
   const projects = [
     {
+      title: "CashAngel: AI Investment Analyst Team",
+      description: "A private AI analyst team for a venture investor that turns incoming pitch decks into decision-ready investment memos. Every pitch arriving by email or LinkedIn is captured automatically, then qualified and scored against the investor's own doctrine the moment it lands; strong deals start research on their own and move through Research, Financial, and Memo agents with a quality check and approval at every stage, replacing a separate CRM and hours of manual deal analysis. Architecture: FastAPI + SQLite service on a Mac mini running sandboxed Claude Code agents (one deal folder each), local Docling OCR for decks, a deterministic Python financial engine with live-formula Excel output, Word/PDF memo export, and a dyslexia-friendly installable web app reached privately over Tailscale HTTPS, with Telegram alerts and self-updating, auto-rollback deploys from GitHub.",
+      technologies: ["Claude Code", "AI Agents", "FastAPI", "SQLite", "Docling", "Gmail", "LinkedIn", "Tailscale", "PWA", "Telegram", "Python"],
+      icon: <SparklesIcon className="h-8 w-8" />,
+      color: "from-primary-600 to-primary-700",
+      image: null,
+      github: null,
+      demo: null,
+      company: "CashAngel",
+      logo: "/projects/cashangel.svg",
+      highlights: [
+        "Pitch deck to IC memo (Word + PDF) in one pipeline",
+        "Every email and LinkedIn pitch auto-qualified and scored on arrival",
+        "Doctrine gates and scores enforced in code, not left to the model",
+        "All data stays on the investor's own machine",
+        "24/7 industry news watch with daily digests"
+      ]
+    },
+    {
       title: "ICP Enrichment & Qualification Agent",
       description: "Agentic enrichment pipeline (Claude + Clay MCP + agentic web research) that resolves, verifies, and de-duplicates company and contact records, scores them against the ICP, and auto-routes high-fit accounts to the matching rep — cutting time-to-first-touch from 3 days to instant outreach.",
       technologies: ["Claude", "Clay", "MCP", "Agentic Web Research", "ICP Scoring", "HubSpot"],
