@@ -18,7 +18,7 @@ const Projects: React.FC = () => {
       technologies: ["MCP", "Attention", "Intercom", "Salesforce", "BigQuery", "Claude", "LiteLLM", "Gemini", "LLMs", "TypeScript", "React", "Node.js"],
       icon: <ChatBubbleBottomCenterTextIcon className="h-8 w-8" />,
       color: "from-primary-600 to-primary-700",
-      image: null,
+      image: "/projects/echo-ask.png",
       github: null,
       demo: null,
       company: "Moss",
