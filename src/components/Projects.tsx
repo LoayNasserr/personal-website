@@ -13,6 +13,24 @@ import {
 const Projects: React.FC = () => {
   const projects = [
     {
+      title: "echo: Voice of Customer",
+      description: "A Voice of Customer app that turns scattered customer signal into a ranked view of what customers and prospects ask for, by product area. It reads support conversations, CSM calls and feature requests already modelled in the data warehouse, maps them onto one product-area taxonomy, and ranks each area by a simple, visible score: how many organisations raise it, how hard it blocks them and whether it is growing. Each area gets a problem brief with an AI summary, trend, segments and the newest customer evidence, plus an Ask echo chat for follow-up questions. Architecture: TypeScript monorepo with a Node API and React UI over BigQuery, with an LLM layer behind a gateway where every number is computed in code and the model only explains it.",
+      technologies: ["TypeScript", "React", "Node.js", "BigQuery", "LLMs", "Voice of Customer", "Intercom", "Salesforce"],
+      icon: <ChatBubbleBottomCenterTextIcon className="h-8 w-8" />,
+      color: "from-primary-600 to-primary-700",
+      image: null,
+      github: null,
+      demo: null,
+      company: "Moss",
+      logo: "/projects/echo.png",
+      highlights: [
+        "Support, calls and feature requests ranked in one view",
+        "Transparent score: reach, blockers and growth, no black box",
+        "Numbers computed in code, the LLM only explains them",
+        "Problem briefs and Ask echo for PMs and Product Ops"
+      ]
+    },
+    {
       title: "CashAngel: AI Investment Analyst Team",
       description: "A private AI analyst team for a venture investor that turns incoming pitch decks into decision-ready investment memos. Every pitch arriving by email or LinkedIn is captured automatically, then qualified and scored against the investor's own doctrine the moment it lands; strong deals start research on their own and move through Research, Financial, and Memo agents with a quality check and approval at every stage, replacing a separate CRM and hours of manual deal analysis. Architecture: FastAPI + SQLite service on a Mac mini running sandboxed Claude Code agents (one deal folder each), local Docling OCR for decks, a deterministic Python financial engine with live-formula Excel output, Word/PDF memo export, and a dyslexia-friendly installable web app reached privately over Tailscale HTTPS, with Telegram alerts and self-updating, auto-rollback deploys from GitHub.",
       technologies: ["Claude Code", "AI Agents", "FastAPI", "SQLite", "Docling", "Gmail", "LinkedIn", "Tailscale", "PWA", "Telegram", "Python"],
