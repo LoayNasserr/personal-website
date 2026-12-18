@@ -14,11 +14,12 @@ const Projects: React.FC = () => {
   const projects = [
     {
       title: "echo: Voice of Customer System",
-      description: "An end-to-end Voice of Customer system that turns scattered customer signal into a ranked answer to what customers and prospects need most, and puts that answer where PMs already work: inside Claude. Every morning echo reads support conversations, CSM calls and feature requests from the data warehouse, maps them onto one product-area taxonomy and ranks each area by a visible score (how many organisations raise it, how hard it blocks them, whether it is growing). Each area gets an AI problem brief with trend, segments and customer evidence, and a redacted snapshot is published back to the warehouse, where the company's MCP gateway serves it to Claude, so anyone can ask about customers in plain language without opening another tool. Architecture: TypeScript monorepo (Node API, React UI) over BigQuery, LLM layer behind a LiteLLM gateway where every number is computed in code and the model only explains it, daily publish job feeding an MCP tool.",
+      description: "An end-to-end Voice of Customer system that turns scattered customer signal into a ranked answer to what customers and prospects need most, and puts it where PMs already work: inside Claude. Every morning echo reads support conversations, CSM calls and feature requests, maps them onto one product-area taxonomy and ranks each area by a visible score: how many organisations raise it, how hard it blocks them, whether it is growing. Each area gets an AI problem brief, and a redacted snapshot is published to the warehouse, where the company's MCP gateway serves it to Claude, so anyone can ask about customers in plain language without opening another tool. Built as a TypeScript monorepo over BigQuery, with an LLM layer behind LiteLLM where every number is computed in code and the model only explains it.",
       technologies: ["MCP", "Attention", "Intercom", "Salesforce", "BigQuery", "Claude", "LiteLLM", "Gemini", "LLMs", "TypeScript", "React", "Node.js"],
       icon: <ChatBubbleBottomCenterTextIcon className="h-8 w-8" />,
       color: "from-primary-600 to-primary-700",
       image: "/projects/echo-ask.png",
+      featured: true,
       github: null,
       demo: null,
       company: "Moss",
@@ -395,21 +396,29 @@ const Projects: React.FC = () => {
           {projects.map((project, index) => (
             <motion.div
               key={index}
-              className="group bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100"
+              className={`group bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 ${
+                project.featured ? 'md:col-span-2 xl:col-span-3 xl:flex' : ''
+              }`}
             >
               {/* Project Image */}
               {project.image && (
-                <div className="relative h-64 bg-gray-50 flex items-center justify-center overflow-hidden">
+                <div className={`relative bg-gray-50 flex items-center justify-center overflow-hidden ${
+                  project.featured ? 'p-4 xl:p-5 xl:w-1/2 xl:flex-shrink-0' : 'h-64'
+                }`}>
                   <img loading="lazy" decoding="async" 
                     src={project.image} 
                     alt={`${project.title} screenshot`}
-                    className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                    className={`object-contain transition-transform duration-500 ${
+                      project.featured
+                        ? 'w-full h-auto max-h-[34rem] rounded-xl group-hover:scale-[1.02]'
+                        : 'max-w-full max-h-full group-hover:scale-105'
+                    }`}
                   />
                   
                 </div>
               )}
               
-              <div className="p-8">
+              <div className={`p-8 ${project.featured ? 'xl:flex-1 xl:flex xl:flex-col xl:justify-center' : ''}`}>
                 {/* Title and Links */}
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1">
@@ -459,14 +468,14 @@ const Projects: React.FC = () => {
                 </div>
 
                 {/* Description */}
-                <p className="text-gray-600 leading-relaxed mb-6 line-clamp-3">
+                <p className={`text-gray-600 leading-relaxed mb-6 ${project.featured ? '' : 'line-clamp-3'}`}>
                   {project.description}
                 </p>
 
                 {/* Highlights */}
                 <div className="mb-6">
                   <div className="grid grid-cols-1 gap-2">
-                    {project.highlights.slice(0, 3).map((highlight, highlightIndex) => (
+                    {project.highlights.slice(0, project.featured ? undefined : 3).map((highlight, highlightIndex) => (
                       <div key={highlightIndex} className="flex items-center text-sm">
                         <div className={`w-2 h-2 rounded-full bg-gradient-to-r ${project.color} mr-3 flex-shrink-0`}></div>
                         <span className="text-gray-700 font-medium">{highlight}</span>
@@ -478,7 +487,7 @@ const Projects: React.FC = () => {
                 {/* Technologies */}
                 <div>
                   <div className="flex flex-wrap gap-2">
-                    {project.technologies.slice(0, 4).map((tech, techIndex) => (
+                    {project.technologies.slice(0, project.featured ? undefined : 4).map((tech, techIndex) => (
                       <span
                         key={techIndex}
                         className={`px-3 py-1 bg-gradient-to-r ${project.color} text-white text-xs font-medium rounded-full border border-gray-200 hover:bg-opacity-90 transition-all duration-200`}
@@ -486,7 +495,7 @@ const Projects: React.FC = () => {
                         {tech}
                       </span>
                     ))}
-                    {project.technologies.length > 4 && (
+                    {!project.featured && project.technologies.length > 4 && (
                       <span className="px-3 py-1 bg-gray-100 text-gray-500 text-xs font-medium rounded-full">
                         +{project.technologies.length - 4} more
                       </span>
