@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { 
   CodeBracketIcon, 
   ArrowTopRightOnSquareIcon,
@@ -7,10 +7,43 @@ import {
   DocumentMagnifyingGlassIcon,
   ChatBubbleBottomCenterTextIcon,
   SparklesIcon,
-  DevicePhoneMobileIcon
+  DevicePhoneMobileIcon,
+  XMarkIcon
 } from '@heroicons/react/24/outline';
 
 const Projects: React.FC = () => {
+  const [selected, setSelected] = useState<number | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+
+  const openDetails = (index: number, e: React.MouseEvent<HTMLButtonElement>) => {
+    triggerRef.current = e.currentTarget;
+    setSelected(index);
+  };
+  const closeDetails = () => {
+    setSelected(null);
+    triggerRef.current?.focus();
+  };
+
+  // Escape closes, page behind does not scroll while the modal is open
+  useEffect(() => {
+    if (selected === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelected(null);
+        triggerRef.current?.focus();
+      }
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKey);
+    closeRef.current?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [selected]);
+
   const projects = [
     {
       title: "echo: Voice of Customer System",
@@ -19,7 +52,6 @@ const Projects: React.FC = () => {
       icon: <ChatBubbleBottomCenterTextIcon className="h-8 w-8" />,
       color: "from-primary-600 to-primary-700",
       image: "/projects/echo-ask.png",
-      featured: true,
       github: null,
       demo: null,
       company: "Moss",
@@ -378,6 +410,9 @@ const Projects: React.FC = () => {
 
 
 
+  const active = selected !== null ? projects[selected] : null;
+  const activeLinks: { github?: string | null; demo?: string | null } = active ?? {};
+
   return (
     <section id="projects" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -396,29 +431,21 @@ const Projects: React.FC = () => {
           {projects.map((project, index) => (
             <motion.div
               key={index}
-              className={`group bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 ${
-                project.featured ? 'md:col-span-2 xl:col-span-3 xl:flex' : ''
-              }`}
+              className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100"
             >
               {/* Project Image */}
               {project.image && (
-                <div className={`relative bg-gray-50 flex items-center justify-center overflow-hidden ${
-                  project.featured ? 'p-4 xl:p-5 xl:w-1/2 xl:flex-shrink-0' : 'h-64'
-                }`}>
+                <div className="relative h-64 bg-gray-50 flex items-center justify-center overflow-hidden">
                   <img loading="lazy" decoding="async" 
                     src={project.image} 
                     alt={`${project.title} screenshot`}
-                    className={`object-contain transition-transform duration-500 ${
-                      project.featured
-                        ? 'w-full h-auto max-h-[34rem] rounded-xl group-hover:scale-[1.02]'
-                        : 'max-w-full max-h-full group-hover:scale-105'
-                    }`}
+                    className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500"
                   />
                   
                 </div>
               )}
               
-              <div className={`p-8 ${project.featured ? 'xl:flex-1 xl:flex xl:flex-col xl:justify-center' : ''}`}>
+              <div className="p-8 flex flex-col flex-1">
                 {/* Title and Links */}
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1">
@@ -468,14 +495,14 @@ const Projects: React.FC = () => {
                 </div>
 
                 {/* Description */}
-                <p className={`text-gray-600 leading-relaxed mb-6 ${project.featured ? '' : 'line-clamp-3'}`}>
+                <p className="text-gray-600 leading-relaxed mb-6 line-clamp-3">
                   {project.description}
                 </p>
 
                 {/* Highlights */}
                 <div className="mb-6">
                   <div className="grid grid-cols-1 gap-2">
-                    {project.highlights.slice(0, project.featured ? undefined : 3).map((highlight, highlightIndex) => (
+                    {project.highlights.slice(0, 3).map((highlight, highlightIndex) => (
                       <div key={highlightIndex} className="flex items-center text-sm">
                         <div className={`w-2 h-2 rounded-full bg-gradient-to-r ${project.color} mr-3 flex-shrink-0`}></div>
                         <span className="text-gray-700 font-medium">{highlight}</span>
@@ -487,7 +514,7 @@ const Projects: React.FC = () => {
                 {/* Technologies */}
                 <div>
                   <div className="flex flex-wrap gap-2">
-                    {project.technologies.slice(0, project.featured ? undefined : 4).map((tech, techIndex) => (
+                    {project.technologies.slice(0, 4).map((tech, techIndex) => (
                       <span
                         key={techIndex}
                         className={`px-3 py-1 bg-gradient-to-r ${project.color} text-white text-xs font-medium rounded-full border border-gray-200 hover:bg-opacity-90 transition-all duration-200`}
@@ -495,17 +522,150 @@ const Projects: React.FC = () => {
                         {tech}
                       </span>
                     ))}
-                    {!project.featured && project.technologies.length > 4 && (
+                    {project.technologies.length > 4 && (
                       <span className="px-3 py-1 bg-gray-100 text-gray-500 text-xs font-medium rounded-full">
                         +{project.technologies.length - 4} more
                       </span>
                     )}
                   </div>
                 </div>
+
+                {/* View details */}
+                <div className="mt-auto pt-6">
+                  <button
+                    type="button"
+                    onClick={(e) => openDetails(index, e)}
+                    aria-haspopup="dialog"
+                    className="inline-flex items-center text-sm font-semibold text-primary-600 hover:text-primary-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded"
+                  >
+                    View details
+                    <span aria-hidden="true" className="ml-1 transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+                  </button>
+                </div>
               </div>
             </motion.div>
           ))}
         </div>
+
+        {/* Project details modal */}
+        <AnimatePresence>
+          {active && (
+            <motion.div
+              className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <div
+                className="absolute inset-0 bg-gray-900/60 backdrop-blur-sm"
+                onClick={closeDetails}
+                aria-hidden="true"
+              />
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="project-modal-title"
+                className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-2xl"
+                initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 24, scale: 0.98 }}
+                transition={{ duration: 0.25 }}
+              >
+                <button
+                  ref={closeRef}
+                  type="button"
+                  onClick={closeDetails}
+                  aria-label="Close project details"
+                  className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/90 text-gray-500 hover:text-gray-900 shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                >
+                  <XMarkIcon className="h-5 w-5" />
+                </button>
+
+                {active.image && (
+                  <div className="bg-gray-50 flex items-center justify-center p-4 sm:p-6 rounded-t-2xl">
+                    <img
+                      decoding="async"
+                      src={active.image as string}
+                      alt={`${active.title} screenshot`}
+                      className="w-full h-auto max-h-[26rem] object-contain rounded-lg"
+                    />
+                  </div>
+                )}
+
+                <div className="p-6 sm:p-8">
+                  <h3 id="project-modal-title" className="text-2xl sm:text-3xl font-bold text-gray-900 pr-10 mb-2">
+                    {active.title}
+                  </h3>
+                  {active.company && active.logo && (
+                    <div className="flex items-center mb-6">
+                      <img
+                        src={active.logo as string}
+                        alt={`${active.company} logo`}
+                        className="w-5 h-5 object-contain mr-2"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).style.display = 'none';
+                        }}
+                      />
+                      <span className="text-sm text-primary-600 font-medium">{active.company}</span>
+                    </div>
+                  )}
+
+                  <p className="text-gray-600 leading-relaxed mb-6">{active.description}</p>
+
+                  <h4 className="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-3">Highlights</h4>
+                  <ul className="grid grid-cols-1 gap-2 mb-6">
+                    {active.highlights.map((highlight, i) => (
+                      <li key={i} className="flex items-start text-sm">
+                        <span className={`mt-1.5 w-2 h-2 rounded-full bg-gradient-to-r ${active.color} mr-3 flex-shrink-0`} />
+                        <span className="text-gray-700 font-medium">{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <h4 className="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-3">Tech</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {active.technologies.map((tech, i) => (
+                      <span
+                        key={i}
+                        className={`px-3 py-1 bg-gradient-to-r ${active.color} text-white text-xs font-medium rounded-full`}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  {(activeLinks.github || activeLinks.demo) && (
+                    <div className="flex gap-3 mt-6">
+                      {activeLinks.github && (
+                        <a
+                          href={activeLinks.github as string}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg"
+                        >
+                          <CodeBracketIcon className="h-4 w-4 mr-2" />
+                          Code
+                        </a>
+                      )}
+                      {activeLinks.demo && (
+                        <a
+                          href={activeLinks.demo as string}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-900 border border-gray-300 rounded-lg"
+                        >
+                          <ArrowTopRightOnSquareIcon className="h-4 w-4 mr-2" />
+                          Demo
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Additional Projects CTA */}
         <motion.div
