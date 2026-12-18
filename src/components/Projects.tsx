@@ -13,9 +13,9 @@ import {
 const Projects: React.FC = () => {
   const projects = [
     {
-      title: "echo: Voice of Customer",
-      description: "A Voice of Customer app that turns scattered customer signal into a ranked view of what customers and prospects ask for, by product area. It reads support conversations, CSM calls and feature requests already modelled in the data warehouse, maps them onto one product-area taxonomy, and ranks each area by a simple, visible score: how many organisations raise it, how hard it blocks them and whether it is growing. Each area gets a problem brief with an AI summary, trend, segments and the newest customer evidence, plus an Ask echo chat for follow-up questions. Architecture: TypeScript monorepo with a Node API and React UI over BigQuery, with an LLM layer behind a gateway where every number is computed in code and the model only explains it.",
-      technologies: ["Attention", "Intercom", "Salesforce", "BigQuery", "LiteLLM", "Gemini", "LLMs", "TypeScript", "React", "Node.js", "Voice of Customer"],
+      title: "echo: Voice of Customer System",
+      description: "An end-to-end Voice of Customer system that turns scattered customer signal into a ranked answer to what customers and prospects need most, and puts that answer where PMs already work: inside Claude. Every morning echo reads support conversations, CSM calls and feature requests from the data warehouse, maps them onto one product-area taxonomy and ranks each area by a visible score (how many organisations raise it, how hard it blocks them, whether it is growing). Each area gets an AI problem brief with trend, segments and customer evidence, and a redacted snapshot is published back to the warehouse, where the company's MCP gateway serves it to Claude, so anyone can ask about customers in plain language without opening another tool. Architecture: TypeScript monorepo (Node API, React UI) over BigQuery, LLM layer behind a LiteLLM gateway where every number is computed in code and the model only explains it, daily publish job feeding an MCP tool.",
+      technologies: ["MCP", "Attention", "Intercom", "Salesforce", "BigQuery", "Claude", "LiteLLM", "Gemini", "LLMs", "TypeScript", "React", "Node.js"],
       icon: <ChatBubbleBottomCenterTextIcon className="h-8 w-8" />,
       color: "from-primary-600 to-primary-700",
       image: null,
@@ -24,10 +24,10 @@ const Projects: React.FC = () => {
       company: "Moss",
       logo: "/projects/echo.png",
       highlights: [
-        "Support, calls and feature requests ranked in one view",
-        "Transparent score: reach, blockers and growth, no black box",
+        "Ask customers questions from inside Claude, via MCP",
+        "Support, calls and feature requests ranked in one transparent score",
         "Numbers computed in code, the LLM only explains them",
-        "Problem briefs and Ask echo for PMs and Product Ops"
+        "Daily redacted snapshot: no customer ids, customer text scrubbed"
       ]
     },
     {
