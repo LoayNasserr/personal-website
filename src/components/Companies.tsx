@@ -1,8 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
+// Each logo card is w-40 (160px) plus a 64px gap (space-x-16)
+const ITEM_WIDTH = 224;
+
 const Companies: React.FC = () => {
   const companies = [
+    {
+      name: "Moss",
+      logo: "/companies/moss.png",
+      website: "https://getmoss.com/"
+    },
     {
       name: "Google",
       logo: "/companies/google-logo-transparent.png",
@@ -69,12 +77,12 @@ const Companies: React.FC = () => {
         {/* Infinite Rotating Logo Carousel */}
         <div className="relative overflow-hidden">
           <motion.div
-            animate={{ x: [0, -2240] }}
+            animate={{ x: [0, -ITEM_WIDTH * companies.length] }}
             transition={{
               x: {
                 repeat: Infinity,
                 repeatType: "loop",
-                duration: 30,
+                duration: 3 * companies.length,
                 ease: "linear",
               },
             }}
