@@ -15,7 +15,7 @@ const Projects: React.FC = () => {
     {
       title: "echo: Voice of Customer",
       description: "A Voice of Customer app that turns scattered customer signal into a ranked view of what customers and prospects ask for, by product area. It reads support conversations, CSM calls and feature requests already modelled in the data warehouse, maps them onto one product-area taxonomy, and ranks each area by a simple, visible score: how many organisations raise it, how hard it blocks them and whether it is growing. Each area gets a problem brief with an AI summary, trend, segments and the newest customer evidence, plus an Ask echo chat for follow-up questions. Architecture: TypeScript monorepo with a Node API and React UI over BigQuery, with an LLM layer behind a gateway where every number is computed in code and the model only explains it.",
-      technologies: ["TypeScript", "React", "Node.js", "BigQuery", "LLMs", "Voice of Customer", "Intercom", "Salesforce"],
+      technologies: ["Attention", "Intercom", "Salesforce", "BigQuery", "LiteLLM", "Gemini", "LLMs", "TypeScript", "React", "Node.js", "Voice of Customer"],
       icon: <ChatBubbleBottomCenterTextIcon className="h-8 w-8" />,
       color: "from-primary-600 to-primary-700",
       image: null,
